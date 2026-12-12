@@ -1,0 +1,164 @@
+---
+title: "Study in Kazakhstan"
+subtitle: "A digital guide for international students"
+author: "Diana Orunbayeva"
+date: "December 2026"
+format:
+  revealjs:
+    theme: [simple, custom.scss]
+    slide-number: true
+    transition: slide
+    embed-resources: true
+---
+
+## The idea
+
+- A small **English-language website** that introduces Kazakhstan as a place to study
+- It helps students **discover universities**, understand **admissions** and imagine **student life**
+- Why this topic? Kazakhstan is a growing study destination, but simple information in English for foreign students is hard to find
+
+::: {.notes}
+Start with the one-sentence idea, then say why you chose it.
+:::
+
+## Who is it for?
+
+:::: {.columns}
+::: {.column width="50%"}
+**Target audience**
+
+- High-school graduates looking for a bachelor's
+- Graduates looking for a master's
+- Parents and advisers
+:::
+::: {.column width="50%"}
+**What they need**
+
+- A quick overview, in English
+- Where to find each university
+- The typical steps to apply
+- What life is like in Almaty and Astana
+:::
+::::
+
+## Communication goals
+
+1. **Inform**: clear, short, well-organised content
+2. **Guide**: every page ends with a call to action to the next page
+3. **Be honest**: link to official sources, never promise admission or visas
+4. **Welcome**: friendly tone, light colours, real photos
+
+> "An independent student project and not an official government or university website." (footer of every page)
+
+## Site structure
+
+Five pages with the same header, navigation and footer:
+
+| Page | File | Purpose |
+|---|---|---|
+| Home | `index.html` | Hero, reasons, featured universities, video |
+| Universities | `universities.html` | 6 cards + comparison table |
+| Study options | `programmes.html` | Degree levels, what to compare, languages |
+| Admissions | `admissions.html` | 6 steps, documents, FAQ |
+| Student life | `student-life.html` | Cities, photo carousel, video, map |
+
+## The home page
+
+![](imgs/home-desktop.jpg){fig-align="center" width="85%"}
+
+## Visual identity
+
+:::: {.columns}
+::: {.column width="55%"}
+- **Colours from the Kazakh flag**: sky blue and sun yellow, on white
+- Saved as **CSS variables** in `:root`, e.g. `--sky`, `--sun`, `--navy`
+- **Fonts** from Google Fonts: *Poppins* for headings, *Nunito Sans* for text
+- The **logo** is a yellow "sun" drawn only with CSS (`::before`)
+:::
+::: {.column width="45%"}
+[sky]{.swatch .sky} [sun]{.swatch .sun} [navy]{.swatch .navy} [light]{.swatch .light}
+:::
+::::
+
+## HTML choices
+
+- **Semantic tags**: `header`, `nav`, `main`, `section`, `article`, `footer`
+- **One `<h1>` per page**, then `<h2>` and `<h3>`
+- The right tag for the content:
+  - `<ol>` for the admission steps, `<ul>` for checklists
+  - `<dl>` for the numbers strip and the degree levels
+  - `<table>` to compare universities
+  - `<details>` + `<summary>` for the FAQ
+  - `<figure>` + `<figcaption>` in the photo carousel
+- **`alt` text** on every image, `target="_blank" rel="noopener"` on external links
+
+## CSS and layout
+
+- **Flexbox** everywhere: navigation, cards, steps, footer
+- `flex-wrap: wrap` so cards go to the next line when there's no room
+- `object-fit: cover` so photos fill their boxes without stretching
+- `aspect-ratio: 16 / 9` for the video
+- **Carousel** with `overflow-x: auto` and `scroll-snap-type` (no JavaScript)
+
+![](imgs/universities-desktop.jpg){fig-align="center" width="60%"}
+
+## Responsive design
+
+:::: {.columns}
+::: {.column width="60%"}
+- `<meta name="viewport">` in every page
+- One **media query**: `@media (max-width: 768px)`
+- On phones:
+  - side-by-side blocks stack
+  - the menu hides behind a **Menu** button
+- A few lines of **JavaScript** toggle the menu (`classList.toggle`)
+:::
+::: {.column width="40%"}
+![](imgs/home-mobile.jpg){width="70%"}
+:::
+::::
+
+## Media, privacy and SEO
+
+- **Photos** from Wikimedia Commons, credited in the footer with their licence
+- **Videos** embedded from YouTube with `youtube-nocookie.com` (no tracking cookies until you press play)
+- **Google Map** of Kazakhstan in an `<iframe>`
+- **Quotes**: two traditional Kazakh proverbs, in Kazakh and English
+- **SEO**: a different `<title>` and `<meta name="description">` on every page
+
+## Admissions page
+
+![](imgs/admissions-desktop.jpg){fig-align="center" width="60%"}
+
+## Git and GitHub
+
+- Repository with **README** and **MIT licence**
+- Work saved in small steps: `git add`, `git commit -m "..."`, `git push`
+- Published with **GitHub Pages**
+
+```bash
+git add --all
+git commit -m "add admissions page with numbered steps, documents checklist and FAQ"
+git push
+```
+
+## What I learnt and what's next
+
+**What I learnt**
+
+- Planning content for a specific audience before writing code
+- Building a consistent multi-page site with one shared stylesheet
+- Making it work on phones as well as on computers
+
+**Next version**
+
+- Add more universities and a filter by city
+- Translate the site into Kazakh and Russian
+- Add real student stories
+
+## Thank you!
+
+- Website: <https://dianaorunbayeva.github.io/study-in-kazakhstan/>
+- Repository: <https://github.com/DianaOrunbayeva/study-in-kazakhstan>
+
+![](imgs/studentlife-desktop.jpg){fig-align="center" width="55%"}

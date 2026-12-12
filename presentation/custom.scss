@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+// Same colours and fonts as the website
+$sky: #00a3c4;
+$sun: #ffc72c;
+$navy: #0b3c5d;
+
+$font-family-sans-serif: "Nunito Sans", Arial, sans-serif;
+$presentation-heading-font: "Poppins", Arial, sans-serif;
+$presentation-heading-color: $navy;
+$body-color: #2b3f4c;
+$link-color: $sky;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600;700&display=swap");
+
+.reveal h2 {
+  border-bottom: 6px solid $sun;
+  display: inline-block;
+  padding-bottom: 0.1em;
+}
+
+.reveal img {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(11, 60, 93, 0.15);
+}
+
+.reveal table {
+  font-size: 0.6em;
+}
+
+.reveal blockquote {
+  background: #fff6db;
+  border-left: 6px solid $sun;
+  box-shadow: none;
+  font-size: 0.8em;
+}
+
+// Colour swatches on the "Visual identity" slide
+.swatch {
+  display: inline-block;
+  width: 140px;
+  height: 140px;
+  margin: 8px;
+  border-radius: 50%;
+  line-height: 140px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.7em;
+}
+.sky { background: $sky; color: #fff; }
+.sun { background: $sun; color: $navy; }
+.navy { background: $navy; color: #fff; }
+.light { background: #e8f6fa; color: $navy; }
