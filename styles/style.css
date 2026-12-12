@@ -1,0 +1,923 @@
+/* Stylesheet - Study in Kazakhstan
+   One file shared by all five pages, so every page looks the same. */
+
+
+/* 1. Colours and basics
+   The palette comes from the Kazakh flag: sky blue and sun yellow, on white. */
+:root {
+    --sky: #00a3c4;          /* flag blue: decoration, borders, icons */
+    --sky-light: #e8f6fa;    /* light blue section backgrounds */
+    --navy: #0b3c5d;         /* headings, navigation, footer */
+    --sun: #ffc72c;          /* flag yellow: buttons and highlights */
+    --sun-light: #fff6db;    /* pale yellow cards */
+    --text: #2b3f4c;         /* body text */
+    --white: #ffffff;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(11, 60, 93, 0.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito Sans", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--white);
+}
+
+h1, h2, h3 {
+    font-family: Poppins, Arial, sans-serif;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 3.2rem;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 0.6rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+
+a {
+    color: var(--navy);
+}
+
+img,
+iframe {
+    max-width: 100%;
+    border: 0;
+}
+
+/* Centred box that keeps lines from getting too long */
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Small coloured label above a heading */
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sky);
+}
+
+/* Yellow brush stroke under a word in the headline */
+.highlight {
+    background: linear-gradient(transparent 62%, var(--sun) 62%, var(--sun) 88%, transparent 88%);
+}
+
+.intro {
+    max-width: 720px;
+    font-size: 1.1rem;
+}
+
+
+/* 2. Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background-color: var(--sun);
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--white);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Simple text link with an arrow */
+.link-arrow {
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 2px solid var(--sun);
+}
+
+.link-arrow:hover {
+    color: var(--sky);
+}
+
+
+/* 3. Header & navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--white);
+    box-shadow: 0 2px 12px rgba(11, 60, 93, 0.08);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: Poppins, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.1;
+    color: var(--navy);
+    text-decoration: none;
+}
+
+/* The yellow circle is the "sun" from the flag, drawn with CSS only */
+.logo::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--sun);
+    box-shadow: 0 0 0 5px rgba(255, 199, 44, 0.3);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+    border-bottom-color: var(--sun);
+}
+
+/* The menu button only appears on phones (see media query) */
+.menu-toggle {
+    display: none;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+
+/* 4. Hero of the home page: big photo with text on top */
+.hero {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Dark blue fade on the left so the white text stays readable */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(11, 60, 93, 0.85) 0%, rgba(11, 60, 93, 0.45) 55%, rgba(11, 60, 93, 0) 100%);
+}
+
+.hero-text {
+    max-width: 620px;
+    padding: 4rem 0 7rem;
+}
+
+.hero h1 {
+    color: var(--white);
+}
+
+.hero h1 .highlight {
+    background: linear-gradient(transparent 70%, var(--sun) 70%, var(--sun) 90%, transparent 90%);
+}
+
+.hero .eyebrow {
+    color: var(--sun);
+}
+
+.hero p {
+    font-size: 1.15rem;
+}
+
+.hero .link-arrow {
+    color: var(--white);
+}
+
+
+/* 5. Header banner of the inner pages */
+.page-hero {
+    background-color: var(--sky-light);
+    padding: 4rem 0;
+}
+
+.page-hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.page-hero-inner > * {
+    flex: 1 1 0;
+}
+
+.page-hero img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.page-hero h1 {
+    font-size: 2.8rem;
+}
+
+
+/* 6. White strip of four reasons that overlaps the hero photo */
+.reasons {
+    position: relative;
+    margin-top: -4.5rem;
+}
+
+.reasons-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 1.5rem;
+    list-style: none;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.reasons-list li {
+    flex: 1 1 200px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+
+.reasons-list li + li {
+    border-left: 1px solid var(--sky-light);
+}
+
+.reasons-list p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--sky-light);
+    font-size: 1.6rem;
+}
+
+
+/* 7. Sections */
+.section {
+    padding: 5rem 0;
+}
+
+.section-alt {
+    background-color: var(--sky-light);
+}
+
+.section-head {
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+}
+
+/* Text on one side, picture on the other */
+.split {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.split > * {
+    flex: 1 1 0;
+}
+
+.split img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* 8. Cards (quick links, universities, cities) */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+}
+
+.card {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.6rem;
+    padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.card-body p {
+    margin: 0;
+    flex-grow: 1;   /* pushes the link to the bottom so all cards line up */
+}
+
+.card-city {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sky);
+}
+
+/* Quick-link cards without photos, in pale yellow */
+.card-plain {
+    background-color: var(--sun-light);
+    box-shadow: none;
+}
+
+.card-plain .card-body {
+    padding: 2rem;
+}
+
+/* Small rounded labels, wrapped with Flexbox */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--sky-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+
+/* 9. Numbers strip */
+.stats {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 3rem 0;
+}
+
+.stats-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0;
+}
+
+.stats-list div {
+    flex: 1 1 200px;
+}
+
+.stats-list dt {
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--sun);
+}
+
+.stats-list dd {
+    margin: 0;
+}
+
+
+/* 10. Quote */
+.quote {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 3rem;
+    background-color: var(--sun-light);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.quote::before {
+    content: "\201C";   /* the big opening quotation mark */
+    position: absolute;
+    top: -2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: Georgia, serif;
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--sun);
+}
+
+.quote p {
+    margin: 0 0 0.8rem;
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+}
+
+.quote footer {
+    font-size: 0.95rem;
+}
+
+.quote [lang="kk"] {
+    display: block;
+    font-style: italic;
+    color: var(--sky);
+}
+
+
+/* 11. Video and map frames */
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.map-frame {
+    width: 100%;
+    height: 380px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* 12. Admission steps: a numbered list with yellow circles */
+.steps {
+    counter-reset: step;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps li {
+    counter-increment: step;
+    flex: 1 1 300px;
+    padding: 1.6rem;
+    background-color: var(--white);
+    border-top: 5px solid var(--sky);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.steps li::before {
+    content: counter(step);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--sun);
+    font-family: Poppins, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.steps p {
+    margin: 0;
+}
+
+
+/* 13. Checklist with blue ticks */
+.checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checklist li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 2.2rem;
+    border-bottom: 1px solid rgba(11, 60, 93, 0.1);
+}
+
+.checklist li::before {
+    content: "\2713";   /* tick mark */
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--sky);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5rem;
+}
+
+
+/* 14. Description list for degree levels */
+.degree-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+    margin: 0;
+}
+
+.degree-list div {
+    flex: 1 1 300px;
+    padding: 2rem;
+    background-color: var(--white);
+    border-left: 6px solid var(--sun);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.degree-list dt {
+    margin-bottom: 0.5rem;
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.degree-list dd {
+    margin: 0;
+}
+
+
+/* 15. FAQ: <details> opens and closes by itself, no JavaScript needed */
+.faq {
+    max-width: 820px;
+}
+
+.faq details {
+    margin-bottom: 1rem;
+    background-color: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.faq summary {
+    position: relative;
+    padding: 1.1rem 3.5rem 1.1rem 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    color: var(--sky);
+}
+
+.faq details[open] summary::after {
+    content: "\2212";   /* minus sign */
+}
+
+.faq details p {
+    margin: 0;
+    padding: 0 1.5rem 1.3rem;
+}
+
+
+/* 16. Photo carousel: swipe or scroll sideways, it snaps to each photo */
+.carousel {
+    display: flex;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel li {
+    flex: 0 0 75%;
+    scroll-snap-align: center;
+}
+
+.carousel figure {
+    margin: 0;
+}
+
+.carousel img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.carousel figcaption {
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--navy);
+}
+
+
+/* 17. Notice box and call-to-action band */
+.notice {
+    padding: 1.2rem 1.5rem;
+    background-color: var(--sun-light);
+    border-left: 5px solid var(--sun);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.cta {
+    padding: 4rem 0;
+    background-color: var(--sun);
+    text-align: center;
+}
+
+.cta p {
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+}
+
+.cta .btn {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
+
+.cta .btn:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+}
+
+
+/* 18. Useful links in three columns */
+.link-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.link-columns > div {
+    flex: 1 1 250px;
+}
+
+.link-columns ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.link-columns li {
+    margin-bottom: 0.4rem;
+}
+
+
+/* 19. Footer */
+.site-footer {
+    padding: 4rem 0 2rem;
+    background-color: var(--navy);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+}
+
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+}
+
+.footer-grid > div {
+    flex: 1 1 220px;
+}
+
+.footer-grid > div:first-child {
+    flex-basis: 340px;
+}
+
+.site-footer h2 {
+    font-size: 1.1rem;
+    color: var(--sun);
+}
+
+.site-footer a {
+    color: var(--white);
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer li {
+    margin-bottom: 0.4rem;
+}
+
+.credits {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+}
+
+.credits p {
+    margin: 0.3rem 0;
+}
+
+
+/* 20. Mobile: rules for screens 768px wide or narrower */
+@media (max-width: 768px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    h1,
+    .page-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    /* The menu is hidden until the button is pressed */
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 1rem 5%;
+        background-color: var(--white);
+        box-shadow: 0 8px 12px rgba(11, 60, 93, 0.1);
+    }
+
+    .main-nav.open {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero::before {
+        background: rgba(11, 60, 93, 0.65);
+    }
+
+    /* Side-by-side blocks stack on top of each other */
+    .page-hero-inner,
+    .split {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .page-hero img {
+        height: 220px;
+    }
+
+    .reasons-list li + li {
+        border-left: 0;
+        border-top: 1px solid var(--sky-light);
+    }
+
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .quote {
+        padding: 2rem 1.5rem;
+    }
+
+    .quote p {
+        font-size: 1.2rem;
+    }
+
+    .carousel li {
+        flex-basis: 88%;
+    }
+
+    .carousel img {
+        height: 260px;
+    }
+
+    .map-frame {
+        height: 300px;
+    }
+}
