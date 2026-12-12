@@ -4,162 +4,469 @@ subtitle: "A digital guide for international students"
 author: "Diana Orunbayeva"
 date: last-modified
 date-format: "MMMM YYYY"
+title-slide-attributes:
+  data-background-image: imgs/bg-lake.jpg
+  data-background-size: cover
+  data-background-color: "#0b3c5d"
+  data-background-opacity: "0.45"
 format:
   revealjs:
     theme: [simple, custom.scss]
-    slide-number: true
-    transition: slide
+    width: 1280
+    height: 720
+    margin: 0.08
+    slide-number: c/t
+    footer: "Study in Kazakhstan · Web Communication"
+    transition: fade
+    background-transition: fade
     embed-resources: true
 ---
 
 ## The idea
 
-- A small **English-language website** that introduces Kazakhstan as a place to study
-- It helps students **discover universities**, understand **admissions** and imagine **student life**
-- Why this topic? Kazakhstan is a growing study destination, but simple information in English for foreign students is hard to find
+[A small **English-language website** that introduces Kazakhstan as a place to study.]{.lead}
+
+::: {.cards}
+::: {.card}
+[🏛️]{.icon}
+
+### Discover
+
+The main universities in Almaty and Astana, with links to their official sites
+:::
+::: {.card .sun}
+[📝]{.icon}
+
+### Understand
+
+The typical steps to apply and the documents to prepare
+:::
+::: {.card .navy}
+[🏔️]{.icon}
+
+### Imagine
+
+What everyday student life looks like in the two big cities
+:::
+:::
 
 ::: {.notes}
-Start with the one-sentence idea, then say why you chose it.
+Why this topic? Kazakhstan is a growing study destination, but simple information in English for foreign students is hard to find.
 :::
 
 ## Who is it for?
 
-:::: {.columns}
-::: {.column width="50%"}
-**Target audience**
+::: {.cards}
+::: {.card}
+[🎓]{.icon}
 
-- High-school graduates looking for a bachelor's
-- Graduates looking for a master's
-- Parents and advisers
-:::
-::: {.column width="50%"}
-**What they need**
+### School graduates
 
-- A quick overview, in English
-- Where to find each university
-- The typical steps to apply
-- What life is like in Almaty and Astana
+Looking for a bachelor's degree abroad
 :::
-::::
+::: {.card .sun}
+[📚]{.icon}
+
+### Graduates
+
+Looking for a master's degree
+:::
+::: {.card .navy}
+[👪]{.icon}
+
+### Parents & advisers
+
+Helping a student choose
+:::
+:::
+
+::: {.panel style="margin-top: 1.2em;"}
+**What they need:** a quick overview in English · where to find each university · the steps to apply · what life is like in Almaty and Astana
+:::
 
 ## Communication goals
 
-1. **Inform**: clear, short, well-organised content
-2. **Guide**: every page ends with a call to action to the next page
-3. **Be honest**: link to official sources, never promise admission or visas
-4. **Welcome**: friendly tone, light colours, real photos
+::: {.cards .wrap}
+::: {.card}
+[1]{.num}
 
-> "An independent student project and not an official government or university website." (footer of every page)
+### Inform
+
+Clear, short, well-organised content
+:::
+::: {.card .sun}
+[2]{.num}
+
+### Guide
+
+Every page ends with a call to action to the next page
+:::
+::: {.card .sun}
+[3]{.num}
+
+### Be honest
+
+Link to official sources, never promise admission or visas
+:::
+::: {.card}
+[4]{.num}
+
+### Welcome
+
+Friendly tone, light colours, real photos
+:::
+:::
 
 ## Site structure
 
-Five pages with the same header, navigation and footer:
+Five pages that share the same header, navigation and footer.
 
-| Page | File | Purpose |
-|---|---|---|
-| Home | `index.html` | Hero, reasons, featured universities, video |
-| Universities | `universities.html` | 6 cards + comparison table |
-| Study options | `programmes.html` | Degree levels, what to compare, languages |
-| Admissions | `admissions.html` | 6 steps, documents, FAQ |
-| Student life | `student-life.html` | Cities, photo carousel, video, map |
+::: {.tiles}
+::: {.tile}
+[01]{.n}
+
+### Home
+
+`index.html`
+
+Hero, reasons, featured universities, video
+:::
+::: {.tile}
+[02]{.n}
+
+### Universities
+
+`universities.html`
+
+6 cards and a comparison table
+:::
+::: {.tile}
+[03]{.n}
+
+### Study options
+
+`programmes.html`
+
+Degree levels, what to compare, languages
+:::
+::: {.tile}
+[04]{.n}
+
+### Admissions
+
+`admissions.html`
+
+6 steps, documents, FAQ
+:::
+::: {.tile}
+[05]{.n}
+
+### Student life
+
+`student-life.html`
+
+Cities, photo carousel, video, map
+:::
+:::
 
 ## The home page
 
-![](imgs/home-desktop.jpg){fig-align="center" width="85%"}
-
-## Visual identity
-
 :::: {.columns}
-::: {.column width="55%"}
-- **Colours from the Kazakh flag**: sky blue and sun yellow, on white
-- Saved as **CSS variables** in `:root`, e.g. `--sky`, `--sun`, `--navy`
-- **Fonts** from Google Fonts: *Poppins* for headings, *Nunito Sans* for text
-- The **logo** is a yellow "sun" drawn only with CSS (`::before`)
+::: {.column width="64%"}
+::: {.browser .short}
+![](imgs/home-desktop.jpg){fig-alt="Screenshot of the home page"}
 :::
-::: {.column width="45%"}
-[sky]{.swatch .sky} [sun]{.swatch .sun} [navy]{.swatch .navy} [light]{.swatch .light}
+:::
+::: {.column width="36%"}
+::: {.caption-list}
+- **Hero photo** of Big Almaty Lake with one clear headline
+- Two buttons: **Explore universities** and **How to apply**
+- A strip with **4 reasons** to study in Kazakhstan
+- Featured universities, a **video** and a **proverb**
+:::
 :::
 ::::
 
+## Visual identity
+
+Colours taken from the Kazakh flag, saved as **CSS variables** in `:root`.
+
+::: {.swatches}
+::: {.swatch}
+::: {.colour style="background:#00a3c4"}
+:::
+::: {.label}
+**Sky** `--sky` `#00a3c4`
+:::
+:::
+::: {.swatch}
+::: {.colour style="background:#ffc72c"}
+:::
+::: {.label}
+**Sun** `--sun` `#ffc72c`
+:::
+:::
+::: {.swatch}
+::: {.colour style="background:#0b3c5d"}
+:::
+::: {.label}
+**Navy** `--navy` `#0b3c5d`
+:::
+:::
+::: {.swatch}
+::: {.colour style="background:#e8f6fa"}
+:::
+::: {.label}
+**Light** `--sky-light` `#e8f6fa`
+:::
+:::
+:::
+
+::: {.fonts}
+::: {.font-sample .poppins}
+[Aa]{.aa}
+
+**Poppins** for headings
+:::
+::: {.font-sample .nunito}
+[Aa]{.aa}
+
+**Nunito Sans** for text
+:::
+::: {.font-sample .logo}
+[[]{.sun-logo}]{.aa}
+
+The **logo "sun"** is drawn only with CSS
+:::
+:::
+
 ## HTML choices
 
-- **Semantic tags**: `header`, `nav`, `main`, `section`, `article`, `footer`
+:::: {.columns}
+::: {.column width="46%"}
+### Semantic tags
+
+::: {.chips .code}
+[header]{} [nav]{} [main]{} [section]{} [article]{} [footer]{}
+:::
+
+::: {.panel style="margin-top: 1em;"}
 - **One `<h1>` per page**, then `<h2>` and `<h3>`
-- The right tag for the content:
-  - `<ol>` for the admission steps, `<ul>` for checklists
-  - `<dl>` for the numbers strip and the degree levels
-  - `<table>` to compare universities
-  - `<details>` + `<summary>` for the FAQ
-  - `<figure>` + `<figcaption>` in the photo carousel
-- **`alt` text** on every image, `target="_blank" rel="noopener"` on external links
+- **`alt` text** on every image
+- External links open in a new tab with `rel="noopener"`
+:::
+:::
+::: {.column width="54%"}
+### The right tag for the content
+
+<table class="tagmap">
+<tr><td>&lt;ol&gt;</td><td>the admission steps (they have an order)</td></tr>
+<tr><td>&lt;ul&gt;</td><td>checklists</td></tr>
+<tr><td>&lt;dl&gt;</td><td>the numbers strip and the degree levels</td></tr>
+<tr><td>&lt;table&gt;</td><td>comparing universities</td></tr>
+<tr><td>&lt;details&gt;</td><td>the FAQ that opens and closes</td></tr>
+<tr><td>&lt;figure&gt;</td><td>photos with a caption in the carousel</td></tr>
+</table>
+:::
+::::
 
 ## CSS and layout
 
-- **Flexbox** everywhere: navigation, cards, steps, footer
-- `flex-wrap: wrap` so cards go to the next line when there's no room
-- `object-fit: cover` so photos fill their boxes without stretching
-- `aspect-ratio: 16 / 9` for the video
-- **Carousel** with `overflow-x: auto` and `scroll-snap-type` (no JavaScript)
+:::: {.columns}
+::: {.column width="50%"}
+```css
+.cards {
+  display: flex;
+  flex-wrap: wrap;   /* next line if no room */
+  gap: 24px;
+}
 
-![](imgs/universities-desktop.jpg){fig-align="center" width="60%"}
+.carousel {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+```
+:::
+::: {.column width="50%"}
+::: {.cards .wrap style="margin-top:0;"}
+::: {.card}
+[Flexbox]{.card-title}
+
+Navigation, cards, steps and footer
+:::
+::: {.card .sun}
+[Photos]{.card-title}
+
+`object-fit: cover` fills the box
+:::
+::: {.card .sun}
+[Video]{.card-title}
+
+`aspect-ratio: 16 / 9`
+:::
+::: {.card}
+[Carousel]{.card-title}
+
+Scroll snap, **no JavaScript**
+:::
+:::
+:::
+::::
 
 ## Responsive design
 
 :::: {.columns}
-::: {.column width="60%"}
-- `<meta name="viewport">` in every page
-- One **media query**: `@media (max-width: 768px)`
-- On phones:
-  - side-by-side blocks stack
-  - the menu hides behind a **Menu** button
-- A few lines of **JavaScript** toggle the menu (`classList.toggle`)
+::: {.column width="34%"}
+::: {.phone}
+![](imgs/home-mobile.jpg){fig-alt="The home page on a phone"}
 :::
-::: {.column width="40%"}
-![](imgs/home-mobile.jpg){width="70%"}
+:::
+::: {.column width="66%"}
+```css
+@media (max-width: 768px) {
+  .split { flex-direction: column; }
+  nav { display: none; }
+  nav.open { display: block; }
+}
+```
+
+::: {.caption-list}
+- `<meta name="viewport">` in every page
+- **One media query** for screens under 768px
+- Side-by-side blocks **stack** on phones
+- The menu hides behind a **Menu** button: a few lines of JavaScript call `classList.toggle("open")`
+:::
 :::
 ::::
 
 ## Media, privacy and SEO
 
-- **Photos** from Wikimedia Commons, credited in the footer with their licence
-- **Videos** embedded from YouTube with `youtube-nocookie.com` (no tracking cookies until you press play)
-- **Google Map** of Kazakhstan in an `<iframe>`
-- **Quotes**: two traditional Kazakh proverbs, in Kazakh and English
-- **SEO**: a different `<title>` and `<meta name="description">` on every page
+::: {.cards}
+::: {.card}
+[📷]{.icon}
 
-## Admissions page
+### Photos
 
-![](imgs/admissions-desktop.jpg){fig-align="center" width="60%"}
+From Wikimedia Commons, credited with their licence
+:::
+::: {.card .sun}
+[▶️]{.icon}
+
+### Videos
+
+YouTube with `youtube-nocookie.com`: no tracking cookies until you press play
+:::
+::: {.card .navy}
+[🗺️]{.icon}
+
+### Map
+
+A Google Map of Kazakhstan in an `<iframe>`
+:::
+::: {.card}
+[💬]{.icon}
+
+### Quotes
+
+Two Kazakh proverbs, in Kazakh and English
+:::
+:::
+
+::: {.panel .sun style="margin-top: 1.1em;"}
+**SEO:** a different `<title>` and `<meta name="description">` on every page
+:::
+
+## The admissions page
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.browser .short}
+![](imgs/admissions-desktop.jpg){fig-alt="Screenshot of the admissions page"}
+:::
+:::
+::: {.column width="42%"}
+::: {.caption-list}
+- **6 numbered steps** in an `<ol>`; the yellow numbers are made with a CSS counter
+- A **documents checklist** and notes that link to official sources
+- An **FAQ** built with `<details>` and `<summary>`: it opens and closes without JavaScript
+:::
+:::
+::::
 
 ## Git and GitHub
 
-- Repository with **README** and **MIT licence**
-- Work saved in small steps: `git add`, `git commit -m "..."`, `git push`
-- Published with **GitHub Pages**
+::: {.flow}
+::: {.step}
+`git add`
 
+choose the changes
+:::
+[→]{.arrow}
+
+::: {.step}
+`git commit`
+
+save them with a message
+:::
+[→]{.arrow}
+
+::: {.step}
+`git push`
+
+send them to GitHub
+:::
+[→]{.arrow}
+
+::: {.step}
+`GitHub Pages`
+
+the site goes online
+:::
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
 ```bash
 git add --all
-git commit -m "add admissions page with numbered steps, documents checklist and FAQ"
+git commit -m "add admissions page with steps and FAQ"
 git push
 ```
+:::
+::: {.column width="42%"}
+::: {.panel}
+The repository has a **README** and an **MIT licence**, and the work was saved in **small commits**, one per step.
+:::
+:::
+::::
 
 ## What I learnt and what's next
 
-**What I learnt**
+::: {.cards}
+::: {.card}
+[💡]{.icon}
 
-- Planning content for a specific audience before writing code
-- Building a consistent multi-page site with one shared stylesheet
-- Making it work on phones as well as on computers
+### What I learnt
 
-**Next version**
+- Planning content for an audience **before** writing code
+- One shared stylesheet for a consistent multi-page site
+- Making it work on phones as well as computers
+:::
+::: {.card .sun}
+[🚀]{.icon}
 
-- Add more universities and a filter by city
-- Translate the site into Kazakh and Russian
-- Add real student stories
+### Next version
 
-## Thank you!
+- More universities and a **filter by city**
+- Translate the site into **Kazakh and Russian**
+- Add real **student stories**
+:::
+:::
 
-- Website: <https://dianaorunbayeva.github.io/study-in-kazakhstan/>
-- Repository: <https://github.com/DianaOrunbayeva/study-in-kazakhstan>
+## Thank you! {background-image="imgs/bg-astana.jpg" background-size="cover" background-color="#0b3c5d" background-opacity="0.45"}
 
-![](imgs/studentlife-desktop.jpg){fig-align="center" width="55%"}
+[Рақмет! · Grazie!]{.lead}
+
+::: {.end-links}
+[Visit the website](https://dianaorunbayeva.github.io/study-in-kazakhstan/)
+[See the code on GitHub](https://github.com/DianaOrunbayeva/study-in-kazakhstan){.ghost}
+:::
