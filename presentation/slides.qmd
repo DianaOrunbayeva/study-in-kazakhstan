@@ -2,7 +2,8 @@
 title: "Study in Kazakhstan"
 subtitle: "A digital guide for international students"
 author: "Diana Orunbayeva"
-date: "December 2026"
+date: last-modified
+date-format: "MMMM YYYY"
 format:
   revealjs:
     theme: [simple, custom.scss]
