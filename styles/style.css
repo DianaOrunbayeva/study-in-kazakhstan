@@ -24,6 +24,11 @@ html {
     scroll-behavior: smooth;
 }
 
+/* When a link jumps to a section, leave room for the sticky header */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
 body {
     margin: 0;
     font-family: "Nunito Sans", Arial, sans-serif;
@@ -832,7 +837,46 @@ iframe {
 }
 
 
-/* 20. Mobile: rules for screens 768px wide or narrower */
+/* 20. Comparison table (universities page) */
+.table-wrap {
+    overflow-x: auto;   /* on phones the table scrolls sideways instead of breaking the page */
+    margin-bottom: 2rem;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+caption {
+    padding: 1rem 1.2rem 0;
+    text-align: left;
+    font-weight: 700;
+    color: var(--sky);
+}
+
+th,
+td {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--sky-light);
+}
+
+th {
+    font-family: Poppins, Arial, sans-serif;
+    color: var(--navy);
+}
+
+tbody tr:hover {
+    background-color: var(--sun-light);
+}
+
+
+/* 21. Mobile: rules for screens 768px wide or narrower */
 @media (max-width: 768px) {
 
     body {
@@ -882,6 +926,20 @@ iframe {
         background: rgba(11, 60, 93, 0.65);
     }
 
+    /* The four reasons become a compact 2 x 2 grid */
+    .reasons-list {
+        padding: 0.8rem;
+    }
+
+    .reasons-list li {
+        flex-basis: 40%;
+        padding: 0.6rem;
+    }
+
+    .reasons-list h3 {
+        font-size: 1rem;
+    }
+
     /* Side-by-side blocks stack on top of each other */
     .page-hero-inner,
     .split {
@@ -916,43 +974,4 @@ iframe {
     .map-frame {
         height: 300px;
     }
-}
-
-
-/* 21. Comparison table (universities page) */
-.table-wrap {
-    overflow-x: auto;   /* on phones the table scrolls sideways instead of breaking the page */
-    margin-bottom: 2rem;
-    background-color: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-}
-
-caption {
-    padding: 1rem 1.2rem 0;
-    text-align: left;
-    font-weight: 700;
-    color: var(--sky);
-}
-
-th,
-td {
-    padding: 0.9rem 1.2rem;
-    text-align: left;
-    border-bottom: 1px solid var(--sky-light);
-}
-
-th {
-    font-family: Poppins, Arial, sans-serif;
-    color: var(--navy);
-}
-
-tbody tr:hover {
-    background-color: var(--sun-light);
 }
