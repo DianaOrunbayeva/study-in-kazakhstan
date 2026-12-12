@@ -325,10 +325,6 @@ iframe {
     text-align: center;
 }
 
-.reasons-list li + li {
-    border-left: 1px solid var(--sky-light);
-}
-
 .reasons-list p {
     margin: 0;
     font-size: 0.95rem;
@@ -370,6 +366,7 @@ iframe {
 
 .split > * {
     flex: 1 1 0;
+    min-width: 0;
 }
 
 .split img {
@@ -418,6 +415,10 @@ iframe {
 .card-body p {
     margin: 0;
     flex-grow: 1;   /* pushes the link to the bottom so all cards line up */
+}
+
+.card-body .link-arrow {
+    align-self: flex-start;   /* underline only as wide as the text */
 }
 
 .card-city {
@@ -890,11 +891,6 @@ iframe {
 
     .page-hero img {
         height: 220px;
-    }
-
-    .reasons-list li + li {
-        border-left: 0;
-        border-top: 1px solid var(--sky-light);
     }
 
     .section {
